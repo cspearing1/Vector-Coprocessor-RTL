@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vred" errors="0" failures="1" skipped="0" tests="1" time="0.006" timestamp="2026-11-16T10:16:11.186229+00:00" hostname="The_Bookening"><testcase classname="test_vred" name="test_vred" time="0.006"><failure message="&#10;  SUM operation failed on Pass 0! Expected 0xedfca1c8, got 0xedfca1c8&#10;  &#10;assert 3992756680 == LogicArray('10100100110111010001010011110100', Range(31, 'downto', 0))" type="AssertionError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 123, in test_vred
+    assert expected_result == data_out, (f"\nSUM operation failed on Pass 0! Expected {hex(expected_result)}, got {hex(actual_result)}\n")
+AssertionError: 
+  SUM operation failed on Pass 0! Expected 0xedfca1c8, got 0xedfca1c8
+  
+assert 3992756680 == LogicArray('10100100110111010001010011110100', Range(31, 'downto', 0))
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1794824171" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="100.0" /><property name="sim_time_duration" value="100.0" /><property name="sim_time_ratio" value="16490.221410456044" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1794824171
+</system-err></testcase></testsuite></testsuites>

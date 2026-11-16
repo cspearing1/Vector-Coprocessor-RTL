@@ -139,4 +139,11 @@ always_ff @(posedge clk or posedge rst) begin
     end
 end
 
+// Waveform Dump for GTKWave
+initial begin
+    $dumpfile("vred.vcd");
+    $dumpvars(0, vred);
+
+end
+
 endmodule

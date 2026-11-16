@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vred" errors="0" failures="1" skipped="0" tests="1" time="0.003" timestamp="2026-11-16T09:47:08.852523+00:00" hostname="The_Bookening"><testcase classname="test_vred" name="test_vred" time="0.003"><failure message="index 63 out of range" type="IndexError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 76, in test_vred
+    data_in_val = [dut.data_out.value[(i * 32) + 31 : i * 32].to_signed() for i in range(4)]  # Convert from LogicArray to signed ints for calculations
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 861, in __getitem__
+    start_i = self._translate_index(start)
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 915, in _translate_index
+    raise IndexError(f"index {item} out of range") from None
+IndexError: index 63 out of range
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1794822427" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="60.0" /><property name="sim_time_duration" value="60.0" /><property name="sim_time_ratio" value="20535.98923737027" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1794822427
+</system-err></testcase></testsuite></testsuites>

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vred" errors="0" failures="1" skipped="0" tests="1" time="0.002" timestamp="2026-11-13T20:21:22.648896+00:00" hostname="The_Bookening"><testcase classname="test_vred" name="test_vred" time="0.002"><failure message="unsupported operand type(s) for &gt;&gt;: 'LogicArray' and 'int'" type="TypeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\backup-001\backup\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 32, in test_vred
+    pass0_result = sum((dut.data_in.value &gt;&gt; (i * 32) &amp; 0xFFFFFFFF) for i in range(3)) + dut.vs1_scalar.value  # Calculate expected result for SUM operation
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spear\OneDrive\Desktop\backup-001\backup\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 32, in &lt;genexpr&gt;
+    pass0_result = sum((dut.data_in.value &gt;&gt; (i * 32) &amp; 0xFFFFFFFF) for i in range(3)) + dut.vs1_scalar.value  # Calculate expected result for SUM operation
+                        ~~~~~~~~~~~~~~~~~~^^~~~~~~~~~
+TypeError: unsupported operand type(s) for &gt;&gt;: 'LogicArray' and 'int'
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1794601282" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\backup-001\backup\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="20.0" /><property name="sim_time_duration" value="20.0" /><property name="sim_time_ratio" value="10392.849643221734" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1794601282
+</system-err></testcase></testsuite></testsuites>

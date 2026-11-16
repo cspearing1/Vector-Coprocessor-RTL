@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vred" errors="0" failures="1" skipped="0" tests="1" time="0.008" timestamp="2026-11-13T22:30:56.674656+00:00" hostname="The_Bookening"><testcase classname="test_vred" name="test_vred" time="0.008"><failure message="&#10;  Reset functionality failed! Expected 0, got 0xde31bc16&#10;  &#10;assert 3727801366 == 0" type="AssertionError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\backup-001\backup\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 67, in test_vred
+    assert actual_result == 0, (f"\nReset functionality failed! Expected 0, got {hex(actual_result)}\n")
+AssertionError: 
+  Reset functionality failed! Expected 0, got 0xde31bc16
+  
+assert 3727801366 == 0
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1794609056" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\backup-001\backup\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="60.0" /><property name="sim_time_duration" value="60.0" /><property name="sim_time_ratio" value="7333.080757287211" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1794609056
+</system-err></testcase></testsuite></testsuites>

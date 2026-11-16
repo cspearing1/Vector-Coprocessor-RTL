@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vred" errors="0" failures="1" skipped="0" tests="1" time="0.007" timestamp="2026-11-16T09:50:18.985134+00:00" hostname="The_Bookening"><testcase classname="test_vred" name="test_vred" time="0.007"><failure message="'&gt;' not supported between instances of 'int' and 'list'" type="TypeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py", line 89, in test_vred
+    pass0_result = max(data_in_val, pass0_result)  # Calculate expected result for signed MAX operation
+TypeError: '&gt;' not supported between instances of 'int' and 'list'
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1794822618" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_vred.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="70.0" /><property name="sim_time_duration" value="70.0" /><property name="sim_time_ratio" value="10453.065732812947" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1794822618
+</system-err></testcase></testsuite></testsuites>
