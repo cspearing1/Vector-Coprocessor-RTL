@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_port_b_mux" errors="0" failures="1" skipped="0" tests="1" time="0.003" timestamp="2026-11-30T14:40:48.283613+00:00" hostname="The_Bookening"><testcase classname="test_port_b_mux" name="test_port_b_mux" time="0.003"><failure message="unsupported operand type(s) for &lt;&lt;: 'LogicArray' and 'int'" type="TypeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_port_b_mux.py", line 25, in test_port_b_mux
+    broadcast_rs1 = sum(dut.rs1.value &lt;&lt; (i * 32) for i in range(4))
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_port_b_mux.py", line 25, in &lt;genexpr&gt;
+    broadcast_rs1 = sum(dut.rs1.value &lt;&lt; (i * 32) for i in range(4))
+                        ~~~~~~~~~~~~~~^^~~~~~~~~~
+TypeError: unsupported operand type(s) for &lt;&lt;: 'LogicArray' and 'int'
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796049648" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_port_b_mux.py" /><property name="line" value="5" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="40.0" /><property name="sim_time_duration" value="40.0" /><property name="sim_time_ratio" value="14536.468375346487" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796049648
+</system-err></testcase></testsuite></testsuites>

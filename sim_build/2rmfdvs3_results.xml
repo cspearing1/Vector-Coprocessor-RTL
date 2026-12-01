@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_result_mux" errors="0" failures="1" skipped="0" tests="1" time="0.002" timestamp="2026-11-30T15:09:04.067638+00:00" hostname="The_Bookening"><testcase classname="test_result_mux" name="test_port_b_mux" time="0.002"><failure message="result_mux contains no child object named b_val" type="AttributeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_result_mux.py", line 41, in test_port_b_mux
+    assert extended_vred == dut.b_val.value, f"Failed test 2, expected {hex(extended_vred)}, got {hex(dut.b_val.value)}"
+                            ^^^^^^^^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\handle.py", line 461, in __getattr__
+    raise AttributeError(f"{self._path} contains no child object named {name}")
+AttributeError: result_mux contains no child object named b_val
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796051343" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_result_mux.py" /><property name="line" value="5" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="60.0" /><property name="sim_time_duration" value="60.0" /><property name="sim_time_ratio" value="25067.892142165212" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796051343
+</system-err></testcase></testsuite></testsuites>

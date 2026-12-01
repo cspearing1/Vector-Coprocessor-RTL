@@ -9,9 +9,9 @@ def test_vreg_runner():
 
     #Run the cocotb simulation
     run(
-        verilog_sources=[os.path.join(proj_path, "vred.sv")],
-        toplevel="vred",
-        module="test_vred",
+        verilog_sources=[os.path.join(proj_path, "result_reg.sv")],
+        toplevel="result_reg",
+        module="test_result_reg",
         simulator="icarus",
         compile_args=["-g2012"],
     )

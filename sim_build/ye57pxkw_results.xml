@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_result_reg" errors="0" failures="1" skipped="0" tests="1" time="0.003" timestamp="2026-11-30T15:35:29.985686+00:00" hostname="The_Bookening"><testcase classname="test_result_reg" name="test_result_reg" time="0.003"><failure message="Can't convert LogicArray to int: it contains non-0/1 values" type="ValueError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_result_reg.py", line 23, in test_result_reg
+    assert dut.data_in.value == dut.data_out.value, f"Test 1: Expected {hex(dut.data_in.value)}, got {hex(dut.data_out.value)}"
+                                                                                                      ~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 927, in __index__
+    return int(self)
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 924, in __int__
+    return self.to_unsigned()
+           ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 792, in to_unsigned
+    return self._get_int()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\types\_logic_array.py", line 347, in _get_int
+    raise ValueError(
+        f"Can't convert {type(self).__qualname__} to int: it contains non-0/1 values"
+    ) from None
+ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796052929" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\test_result_reg.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="10.0" /><property name="sim_time_duration" value="10.0" /><property name="sim_time_ratio" value="3904.4197991408437" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796052929
+</system-err></testcase></testsuite></testsuites>
