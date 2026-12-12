@@ -65,11 +65,11 @@ def test_result_reg_runner():
         compile_args=["-g2012", "-timescale=1ns/1ps"],
     )
 
-#def test_vmem_runner():
-#    run(
-#        verilog_sources=[str(RTL_DIR / "vmem.sv")],
-#        toplevel="vmem",
-#        module="test_vmem",
-#        simulator="icarus",
-#        compile_args=["-g2012", "-timescale=1ns/1ps"],
-#    )
+def test_vmem_runner():
+    run(
+        verilog_sources=[str(RTL_DIR / "vmem.sv")],
+        toplevel="vmem",
+        module="test_vmem",
+        simulator="icarus",
+        compile_args=["-g2012"],
+    )

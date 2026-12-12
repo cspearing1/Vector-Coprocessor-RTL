@@ -70,4 +70,11 @@ always_ff @(posedge clk or posedge rst) begin
     end
 end
 
+// Waveform Dump for GTKWave
+initial begin
+    $dumpfile("vmem.vcd");
+    $dumpvars(0, vmem);
+
+end
+
 endmodule

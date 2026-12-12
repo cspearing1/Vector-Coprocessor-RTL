@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vmem" errors="0" failures="1" skipped="0" tests="1" time="0.002" timestamp="2026-12-12T18:08:10.385048+00:00" hostname="The_Bookening"><testcase classname="test_vmem" name="test_vmem" time="0.002"><failure message="Read data mismatch: expected 40893085677263642017264476833768514453, got 0&#10;assert 0 == 40893085677263642017264476833768514453" type="AssertionError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vmem.py", line 37, in test_vmem
+    assert actual_data == expected_data, f"Read data mismatch: expected {expected_data}, got {actual_data}"
+AssertionError: Read data mismatch: expected 40893085677263642017264476833768514453, got 0
+assert 0 == 40893085677263642017264476833768514453
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1797098890" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vmem.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="20.0" /><property name="sim_time_duration" value="20.0" /><property name="sim_time_ratio" value="10061.374373121238" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1797098890
+</system-err></testcase></testsuite></testsuites>

@@ -1,0 +1,59 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Mon Dec 07 21:18:04 2026
+[*]
+[dumpfile] "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\sim_build\vred.vcd"
+[dumpfile_mtime] "Mon Dec 07 21:17:35 2026"
+[dumpfile_size] 8095
+[savefile] "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\gtkwave_waveforms\vred_gtk.gtkw"
+[timestart] 0
+[size] 2048 1209
+[pos] -243 -243
+*-14.000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 197
+[signals_width] 240
+[sst_expanded] 1
+[sst_vpaned_height] 367
+@200
+-Clock & Reset
+@28
+vred.clk
+vred.rst
+@200
+-Control
+@24
+[color] 6
+vred.red_op[2:0]
+@28
+[color] 6
+vred.pass_cnt
+@200
+-Inputs & Lane Results
+@22
+[color] 5
+vred.vs1_scalar[31:0]
+[color] 5
+vred.data_in[127:0]
+[color] 5
+vred.result_lane0[31:0]
+[color] 5
+vred.result_lane1[31:0]
+[color] 5
+vred.result_lane2[31:0]
+[color] 5
+vred.result_lane3[31:0]
+@200
+-Reduction Tree & Accumulator
+@22
+[color] 1
+vred.acc_reg[31:0]
+[color] 1
+vred.stage1_win_0[31:0]
+[color] 1
+vred.stage1_win_1[31:0]
+@200
+-Final Output
+@22
+vred.data_out[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

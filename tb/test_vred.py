@@ -57,6 +57,7 @@ async def test_vred(dut):
     dut._log.info(f"\nPASS: SUM operation succeeded! Result: {hex(data_out)}\n")
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    dut.pass_cnt.value = 0  # Reset pass count
 
     """Test Reset functionality"""
     dut.rst.value = 1 # Assert reset

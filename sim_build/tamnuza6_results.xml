@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vmem" errors="0" failures="1" skipped="0" tests="1" time="0.002" timestamp="2026-12-12T19:05:57.527086+00:00" hostname="The_Bookening"><testcase classname="test_vmem" name="test_vmem" time="0.002"><failure message="vmem contains no child object named mem_wr" type="AttributeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vmem.py", line 43, in test_vmem
+    assert dut.mem_wr.value == dut.is_store.value, "Memory write enable should match the operation type"
+           ^^^^^^^^^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\handle.py", line 461, in __getattr__
+    raise AttributeError(f"{self._path} contains no child object named {name}")
+AttributeError: vmem contains no child object named mem_wr. Did you mean: 'mem_we'?
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1797102357" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vmem.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="10.0" /><property name="sim_time_duration" value="10.0" /><property name="sim_time_ratio" value="4765.9898989928415" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1797102357
+</system-err></testcase></testsuite></testsuites>

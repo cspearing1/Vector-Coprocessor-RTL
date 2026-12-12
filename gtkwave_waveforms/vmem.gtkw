@@ -1,0 +1,30 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Sat Dec 12 18:11:22 2026
+[*]
+[dumpfile] "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\gtkwave_waveforms\sim_build\v_vmem.vcd"
+[savefile] "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\gtkwave_waveforms\vmem.gtkw"
+[timestart] 0
+[size] 2048 1209
+[pos] -243 -243
+*-12.000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 197
+[signals_width] 166
+[sst_expanded] 1
+[sst_vpaned_height] 367
+@28
+vmem.clk
+vmem.rst
+vmem.is_store
+vmem.mem_en
+vmem.mem_req
+vmem.mem_gnt
+vmem.mem_rvalid
+@22
+vmem.mem_rdata[127:0]
+vmem.result_mux[127:0]
+@28
+vmem.state[1:0]
+vmem.next_state[1:0]
+[pattern_trace] 1
+[pattern_trace] 0
