@@ -26,18 +26,18 @@ module vreg #(
 );
 
 //Storage Array: 2 Banks [0:1], 8 Registers [0:7], each ELEN*LANES bits wide
-logic [LANES*ELEN-1:0] mem [0:1][0:NUM_REGS-1];
+(* ram_style = "distributed" *)
+logic [LANES*ELEN-1:0] mem [0:2*NUM_REGS-1];
 
-//Sequential Write Logic
 always_ff @(posedge clk) begin
+    //Sequential Write Logic
     if (wr_en) begin
-        mem[wr_bank_sel][wr_addr] <= wr_data;
+        mem[{wr_bank_sel, wr_addr}] <= wr_data;
     end
+    //Sequential Read Logic
+    rd_data_a <= mem[{rd_bank_sel, rd_addr_a}];
+    rd_data_b <= mem[{rd_bank_sel, rd_addr_b}];
 end
-
-//Combinational Read Logic
-assign rd_data_a = mem[rd_bank_sel][rd_addr_a];
-assign rd_data_b = mem[rd_bank_sel][rd_addr_b];
 
 initial begin
     $dumpfile("vreg.vcd");

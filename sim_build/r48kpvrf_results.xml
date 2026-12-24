@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vdatapath" errors="0" failures="1" skipped="0" tests="1" time="0.009" timestamp="2026-12-13T17:51:46.690205+00:00" hostname="The_Bookening"><testcase classname="test_vdatapath" name="test_vdatapath_end_to_end" time="0.009"><failure message="Attempting settings a value during the ReadOnly phase." type="RuntimeError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vdatapath.py", line 190, in test_vdatapath_end_to_end
+    wb = await run_valu_pass(dut, p, alu_op=0b00, vs2=1, vs1_or_rs1=2, vd=3)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vdatapath.py", line 153, in run_valu_pass
+    dut.wr_en.value = 1
+    ^^^^^^^^^^^^^^^
+  File "C:\Users\spear\AppData\Local\Programs\Python\Python314\Lib\site-packages\cocotb\handle.py", line 876, in value
+    raise RuntimeError("Attempting settings a value during the ReadOnly phase.")
+RuntimeError: Attempting settings a value during the ReadOnly phase.
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1797184305" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vdatapath.py" /><property name="line" value="161" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="230.0" /><property name="sim_time_duration" value="230.0" /><property name="sim_time_ratio" value="24851.700229055125" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1797184305
+</system-err></testcase></testsuite></testsuites>

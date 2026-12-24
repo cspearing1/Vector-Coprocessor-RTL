@@ -16,6 +16,7 @@ module vred #(
     output logic [ELEN-1:0] data_out
 );
 
+logic [ELEN-1:0] acc_in;
 logic [ELEN-1:0] acc_reg;
 logic [ELEN-1:0] stage1_win_0, stage1_win_1;
 
@@ -47,81 +48,42 @@ endfunction
 //Combinational logic for reduction operations based on the red_op input
 always_comb begin
     //Default assignment to avoid latches
+    acc_in = pass_cnt ? acc_reg : vs1_scalar;
     stage1_win_0 = '0;
     stage1_win_1 = '0;
     data_out = '0;
     case (red_op)
-        3'b000: if (pass_cnt) begin //Sum reduction with accumulator
-                    //Pass 1 Sum reduction with lanes and accumulator
-                    data_out = result_lane0 + result_lane1 + result_lane2 + result_lane3 + acc_reg; // Sum of all lanes plus accumulator
-                end else begin
-                    //Pass 0 Sum reduction with lanes and scalar
-                    data_out = result_lane0 + result_lane1 + result_lane2 + result_lane3 + vs1_scalar; // Sum with scalar
+        3'b000: begin //Sum reduction with accumulator
+                    data_out = ((result_lane0 + result_lane1) + (result_lane2 + result_lane3)) + acc_in;
                 end
-        3'b001: if (pass_cnt) begin //Signed max reduction with accumulator
-                    //Pass 1 Final max logic
+        3'b001: begin//Signed max reduction with accumulator
                     stage1_win_0 = smax(result_lane0, result_lane1);
                     stage1_win_1 = smax(result_lane2, result_lane3);
-                    data_out = smax(smax(stage1_win_0, stage1_win_1), acc_reg);
-                end else begin
-                    //Pass 0 accumulator logic
-                    stage1_win_0 = smax(result_lane0, result_lane1);
-                    stage1_win_1 = smax(result_lane2, result_lane3);
-                    data_out = smax(smax(stage1_win_0, stage1_win_1), vs1_scalar);
-                end
-        3'b010: if (pass_cnt) begin //Unsigned max reduction with accumulator
-                    //Pass 1 Final max logic
+                    data_out = smax(smax(stage1_win_0, stage1_win_1), acc_in);
+        end
+        3'b010: begin //Unsigned max reduction with accumulator
                     stage1_win_0 = umax(result_lane0, result_lane1);
                     stage1_win_1 = umax(result_lane2, result_lane3);
-                    data_out = umax(umax(stage1_win_0, stage1_win_1), acc_reg);
-                end else begin
-                    //Pass 0 accumulator logic
-                    stage1_win_0 = umax(result_lane0, result_lane1);
-                    stage1_win_1 = umax(result_lane2, result_lane3);
-                    data_out = umax(umax(stage1_win_0, stage1_win_1), vs1_scalar);
+                    data_out = umax(umax(stage1_win_0, stage1_win_1), acc_in);
                 end
-        3'b011: if (pass_cnt) begin //Signed min reduction with accumulator
-                    //Pass 1 Final min logic
+        3'b011: begin //Signed min reduction with accumulator
                     stage1_win_0 = smin(result_lane0, result_lane1);
                     stage1_win_1 = smin(result_lane2, result_lane3);
-                    data_out = smin(smin(stage1_win_0, stage1_win_1), acc_reg);
-                end else begin
-                    //Pass 0 accumulator logic
-                    stage1_win_0 = smin(result_lane0, result_lane1);
-                    stage1_win_1 = smin(result_lane2, result_lane3);
-                    data_out = smin(smin(stage1_win_0, stage1_win_1), vs1_scalar);
+                    data_out = smin(smin(stage1_win_0, stage1_win_1), acc_in);
                 end
-        3'b100: if (pass_cnt) begin //Unsigned min reduction with accumulator
-                    //Pass 1 Final min logic
+        3'b100: begin //Unsigned min reduction with accumulator
                     stage1_win_0 = umin(result_lane0, result_lane1);
                     stage1_win_1 = umin(result_lane2, result_lane3);
-                    data_out = umin(umin(stage1_win_0, stage1_win_1), acc_reg);
-                end else begin
-                    //Pass 0 accumulator logic
-                    stage1_win_0 = umin(result_lane0, result_lane1);
-                    stage1_win_1 = umin(result_lane2, result_lane3);
-                    data_out = umin(umin(stage1_win_0, stage1_win_1), vs1_scalar);
+                    data_out = umin(umin(stage1_win_0, stage1_win_1), acc_in);
                 end
-        3'b101: if (pass_cnt) begin //Bitwise AND reduction with accumulator
-                    //Pass 1 Final AND logic
-                    data_out = result_lane0 & result_lane1 & result_lane2 & result_lane3 & acc_reg; // Bitwise AND of all lanes and accumulator
-                end else begin
-                    //Pass 0 accumulator logic
-                    data_out = result_lane0 & result_lane1 & result_lane2 & result_lane3 & vs1_scalar; // Bitwise AND with scalar
+        3'b101: begin //Bitwise AND reduction with accumulator
+                    data_out = ((result_lane0 & result_lane1) & (result_lane2 & result_lane3)) & acc_in;
                 end
-        3'b110: if (pass_cnt) begin //Bitwise OR reduction with accumulator
-                    //Pass 1 Final OR logic
-                    data_out = result_lane0 | result_lane1 | result_lane2 | result_lane3 | acc_reg; // Bitwise OR of all lanes and accumulator
-                end else begin
-                    //Pass 0 accumulator logic
-                    data_out = result_lane0 | result_lane1 | result_lane2 | result_lane3 | vs1_scalar; // Bitwise OR with scalar
+        3'b110: begin //Bitwise OR reduction with accumulator
+                    data_out = ((result_lane0 | result_lane1) | (result_lane2 | result_lane3)) | acc_in;
                 end
-        3'b111: if (pass_cnt) begin //Bitwise XOR reduction with accumulator
-                    //Pass 1 Final XOR logic
-                    data_out = result_lane0 ^ result_lane1 ^ result_lane2 ^ result_lane3 ^ acc_reg; // Bitwise XOR of all lanes and accumulator
-                end else begin
-                    //Pass 0 accumulator logic
-                    data_out = result_lane0 ^ result_lane1 ^ result_lane2 ^ result_lane3 ^ vs1_scalar; // Bitwise XOR with scalar
+        3'b111: begin //Bitwise XOR reduction with accumulator
+                data_out = ((result_lane0 ^ result_lane1) ^ (result_lane2 ^ result_lane3)) ^ acc_in;
                 end
         default: data_out = '0; // Default case
     endcase

@@ -35,7 +35,7 @@ def test_vred_runner():
         toplevel="vred",
         module="test_vred",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_port_b_mux_runner():
@@ -71,5 +71,27 @@ def test_vmem_runner():
         toplevel="vmem",
         module="test_vmem",
         simulator="icarus",
-        compile_args=["-g2012"],
+        compile_args=["-g2012", "-timescale=1ns/1ps"],
     )
+
+def test_vdatapath_runner():
+    run(
+        verilog_sources=[
+            str(RTL_DIR / "vdatapath.sv"),
+            str(RTL_DIR / "vreg.sv"),
+            str(RTL_DIR / "port_b_mux.sv"),
+            str(RTL_DIR / "valu.sv"),
+            str(RTL_DIR / "vred.sv"),
+            str(RTL_DIR / "result_mux.sv"),
+            str(RTL_DIR / "result_reg.sv"),
+            str(RTL_DIR / "vmem.sv"),
+        ],
+        toplevel="vdatapath",
+        module="test_vdatapath",
+        simulator="icarus",
+        compile_args=["-g2012"],
+        timescale="1ns/1ps",
+    )
+    summary_path = Path(__file__).resolve().parent.parent / "sim_build" / "results_summary.txt"
+    if summary_path.exists():
+        print(summary_path.read_text(encoding="utf-8"))
