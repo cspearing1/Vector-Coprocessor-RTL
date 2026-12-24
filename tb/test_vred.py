@@ -30,6 +30,8 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+
 
     data_in_val = int(dut.data_in.value)  # Convert from LogicArray to int for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to int for calculations
@@ -44,6 +46,8 @@ async def test_vred(dut):
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
     
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    
     
     data_in_val = int(dut.data_in.value)  # Convert from LogicArray to int for calculations
     expected_result = sum((data_in_val >> (i * 32) & 0xFFFFFFFF) for i in range(4)) + pass0_result  # Calculate expected result for SUM operation
@@ -77,6 +81,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_signed() for i in range(4)]  # Convert from LogicArray to signed ints for calculations
     vs1_scalar_val = dut.vs1_scalar.value.to_signed()  # Convert from LogicArray to signed int for calculations
@@ -88,6 +93,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
     
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_signed() for i in range(4)]  # Convert from LogicArray to signed ints for calculations    
@@ -108,6 +114,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to unsigned int for calculations
@@ -119,6 +126,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
     
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations    
@@ -139,6 +147,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_signed() for i in range(4)]  # Convert from LogicArray to signed ints for calculations
     vs1_scalar_val = dut.vs1_scalar.value.to_signed()  # Convert from LogicArray to signed int for calculations
@@ -150,6 +159,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
 
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_signed() for i in range(4)]  # Convert from LogicArray to signed ints for calculations    
@@ -170,6 +180,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to unsigned int for calculations
@@ -181,6 +192,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
 
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations    
@@ -201,6 +213,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = int(dut.data_in.value)  # Convert from LogicArray to int for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to int for calculations
@@ -213,6 +226,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
 
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations    
@@ -233,6 +247,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = int(dut.data_in.value)  # Convert from LogicArray to int for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to int for calculations
@@ -245,6 +260,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
 
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations    
@@ -265,6 +281,7 @@ async def test_vred(dut):
     dut.vs1_scalar.value = random.randint(0, (1<<32) -1)  # Random 32-bit scalar value
 
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = int(dut.data_in.value)  # Convert from LogicArray to int for calculations
     vs1_scalar_val = int(dut.vs1_scalar.value)  # Convert from LogicArray to int for calculations
@@ -277,6 +294,7 @@ async def test_vred(dut):
     dut.pass_cnt.value = 1  # Increment pass count
     dut.data_in.value = random.randint(0, (1<<128) -1)  # Random 128-bit input data
 
+    await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
     await RisingEdge(dut.clk)  # Wait for the next rising edge of the clock
 
     data_in_val = [dut.data_in.value[(i * 32) + 31 : i * 32].to_unsigned() for i in range(4)]  # Convert from LogicArray to unsigned ints for calculations    

@@ -1,4 +1,3 @@
-"""
 from pathlib import Path
 import cocotb
 from cocotb.clock import Clock
@@ -7,7 +6,6 @@ from cocotb.utils import get_sim_time
 
 
 def pack_lanes(elems):
-    """Pack 4 x 32-bit integers into a 128-bit word (lane 0 = LSB)."""
     val = 0
     for i, e in enumerate(elems):
         val |= (e & 0xFFFFFFFF) << (32 * i)
@@ -15,7 +13,6 @@ def pack_lanes(elems):
 
 
 def unpack_lanes(val, signed=False):
-    """Unpack a 128-bit word into 4 x 32-bit integers."""
     elems = []
     for i in range(4):
         w = (val >> (32 * i)) & 0xFFFFFFFF
@@ -26,12 +23,10 @@ def unpack_lanes(val, signed=False):
 
 
 def fmt_hex(val, bits=128):
-    """Format an integer as a zero-padded hexadecimal string."""
     return f"0x{val:0{bits // 4}x}"
 
 
 def fmt_vec(words):
-    """Format a 2-pass (2 x 128-bit) vector as decimal lanes + raw hex words."""
     elems = []
     for w in words:
         elems.extend(unpack_lanes(w))

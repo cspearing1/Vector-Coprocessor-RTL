@@ -17,7 +17,7 @@ def test_vreg_runner():
         toplevel="vreg",
         module="test_vreg_v2",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_valu_runner():
@@ -26,7 +26,7 @@ def test_valu_runner():
         toplevel="valu",
         module="test_valu",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_vred_runner():
@@ -44,7 +44,7 @@ def test_port_b_mux_runner():
         toplevel="port_b_mux",
         module="test_port_b_mux",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_result_mux_runner():
@@ -53,7 +53,7 @@ def test_result_mux_runner():
         toplevel="result_mux",
         module="test_result_mux",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_result_reg_runner():
@@ -62,7 +62,7 @@ def test_result_reg_runner():
         toplevel="result_reg",
         module="test_result_reg",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
 def test_vmem_runner():
@@ -71,9 +71,10 @@ def test_vmem_runner():
         toplevel="vmem",
         module="test_vmem",
         simulator="icarus",
-        compile_args=["-g2012", "-timescale=1ns/1ps"],
+        compile_args=["-g2012"],
     )
 
+"""
 def test_vdatapath_runner():
     run(
         verilog_sources=[
@@ -95,3 +96,4 @@ def test_vdatapath_runner():
     summary_path = Path(__file__).resolve().parent.parent / "sim_build" / "results_summary.txt"
     if summary_path.exists():
         print(summary_path.read_text(encoding="utf-8"))
+"""

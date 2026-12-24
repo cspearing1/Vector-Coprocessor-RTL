@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="cocotb tests"><testsuite name="test_vreg_v2" errors="0" failures="1" skipped="0" tests="1" time="0.007" timestamp="2026-12-24T04:46:24.312445+00:00" hostname="The_Bookening"><testcase classname="test_vreg_v2" name="test_vreg_basic" time="0.007"><failure message="Mismatch! Bank 0, Register 1: Expected 0xcfb83bfe13c6b0799a776a614c76d73e, got 0x888101c65acd6d5c9ab7f80617c86bf1&#10;assert 181444849719187330078145256539833265137 == 276106794541688303925011187279569803070" type="AssertionError">Traceback (most recent call last):
+  File "C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vreg_v2.py", line 67, in test_vreg_basic
+    assert read_value_b == expected_b, f"Mismatch! Bank {bank}, Register {reg_b}: Expected {hex(expected_b)}, got {hex(read_value_b)}"
+AssertionError: Mismatch! Bank 0, Register 1: Expected 0xcfb83bfe13c6b0799a776a614c76d73e, got 0x888101c65acd6d5c9ab7f80617c86bf1
+assert 181444849719187330078145256539833265137 == 276106794541688303925011187279569803070
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1798087584" /><property name="file" value="C:\Users\spear\OneDrive\Desktop\uni\Year 3\Individual Project\Vector Coprocessor RTL\tb\test_vreg_v2.py" /><property name="line" value="6" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="162.0" /><property name="sim_time_duration" value="162.0" /><property name="sim_time_ratio" value="24500.907234948092" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1798087584
+</system-err></testcase></testsuite></testsuites>

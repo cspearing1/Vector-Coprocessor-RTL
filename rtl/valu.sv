@@ -7,6 +7,8 @@ module valu #(
 ) (
 
     //Inputs
+    input logic clk,
+    input logic rst,
     input logic [LANES*ELEN-1:0] operand_a,
     input logic [LANES*ELEN-1:0] operand_b,
     input logic [$clog2(NUM_OPS)-1:0] alu_op,
@@ -19,6 +21,8 @@ module valu #(
     //#################################################
 );
 
+logic [$clog2(NUM_OPS)-1:0] alu_op_reg;
+logic [LANES*ELEN-1:0] input_reg_a, input_reg_b;
 
 assign result_lane0 = result[31:0];
 assign result_lane1 = result[63:32];
@@ -31,12 +35,12 @@ generate
         logic [ELEN-1:0] a_lane, b_lane;
         logic signed [2*ELEN-1:0] full_product;
 
-        assign a_lane = operand_a [i*ELEN +: ELEN];
-        assign b_lane = operand_b [i*ELEN +: ELEN];
+        assign a_lane = input_reg_a [i*ELEN +: ELEN];
+        assign b_lane = input_reg_b [i*ELEN +: ELEN];
         assign full_product = $signed(a_lane) * $signed(b_lane);
 
         always_comb begin
-            case (alu_op)
+            case (alu_op_reg)
                 2'b00: result [i*ELEN +: ELEN] = a_lane + b_lane; // Addition
                 2'b01: result [i*ELEN +: ELEN] = a_lane - b_lane; // Subtraction
                 2'b10: result [i*ELEN +: ELEN] = full_product[ELEN-1:0]; // Vector Multiply Low
@@ -46,6 +50,18 @@ generate
         end
     end
 endgenerate
+
+always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin
+        alu_op_reg <= '0; // Reset ALU operation register on reset
+        input_reg_a <= '0; // Reset input register on reset
+        input_reg_b <= '0; // Reset input register on reset
+    end else begin
+        alu_op_reg <= alu_op; // Store ALU operation in register on clock edge
+        input_reg_a <= operand_a; // Store operand_a in input register on clock edge
+        input_reg_b <= operand_b; // Store operand_b in input register on clock edge
+    end
+end
 
 // Waveform Dump for GTKWave
 initial begin

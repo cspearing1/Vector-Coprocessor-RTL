@@ -7,10 +7,15 @@ import random
 async def test_valu(dut):
     """Randomised verification test for the vector ALU module."""
 
+    cocotb.start_soon(Clock(dut.clk, 10, units="ns").start())  # Start clock with 10ns period
     dut.operand_a.value = 0
     dut.operand_b.value = 0
     dut.alu_op.value = 0
-    await Timer(10, unit="ns")  # Wait 10ns for signals to stabilise
+    dut.rst.value = 1
+    await RisingEdge(dut.clk)  # Wait for a clock edge
+    dut.rst.value = 0  # Deassert reset
+
+    await RisingEdge(dut.clk)  # Wait for a clock edge
 
     dut._log.info("Starting ALU operation tests.")
     for i in range(10):  # Run 10 random tests
@@ -21,8 +26,7 @@ async def test_valu(dut):
         dut.alu_op.value = alu_op
         dut.operand_a.value = operand_a
         dut.operand_b.value = operand_b
-        await Timer(10, unit="ns")  # Wait 10ns for signals to stabilise
-
+        await RisingEdge(dut.clk)  # Wait for a clock edge
         res_lane = 0
         expected_result = 0
         for lane in range(4): # Loop through each lane (0 to 3) for 4 lanes
@@ -44,6 +48,8 @@ async def test_valu(dut):
                     res_lane = (full_product >> 32) & 0xFFFFFFFF
 
                 expected_result |= res_lane << (lane * 32)  # Shift the result to the correct lane position
+        
+        await RisingEdge(dut.clk)  # Wait for the next clock edge to ensure the DUT has processed the inputs
 
         #Read the result after all lanes complete
         read_value = int(dut.result.value)  # Read the result from the DUT
