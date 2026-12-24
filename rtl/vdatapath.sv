@@ -100,6 +100,8 @@ valu #(
     .LANES(LANES),
     .ELEN(ELEN)
 ) u_valu (
+    .clk (clk),
+    .rst (rst),
     .operand_a (rd_data_a),
     .operand_b (b_val),
     .alu_op (alu_op),

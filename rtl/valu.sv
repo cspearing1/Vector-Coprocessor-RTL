@@ -22,7 +22,6 @@ module valu #(
 );
 
 logic [$clog2(NUM_OPS)-1:0] alu_op_reg;
-logic [LANES*ELEN-1:0] input_reg_a, input_reg_b;
 
 assign result_lane0 = result[31:0];
 assign result_lane1 = result[63:32];
@@ -33,33 +32,43 @@ genvar i;
 generate
     for (i=0; i < LANES; i++) begin : g_lane
         logic [ELEN-1:0] a_lane, b_lane;
+        logic [ELEN-1:0] a_lane_reg, b_lane_reg;
         logic signed [2*ELEN-1:0] full_product;
+        logic signed [2*ELEN-1:0] full_product_reg;
 
-        assign a_lane = input_reg_a [i*ELEN +: ELEN];
-        assign b_lane = input_reg_b [i*ELEN +: ELEN];
+        assign a_lane = operand_a [i*ELEN +: ELEN];
+        assign b_lane = operand_b [i*ELEN +: ELEN];
         assign full_product = $signed(a_lane) * $signed(b_lane);
 
         always_comb begin
             case (alu_op_reg)
-                2'b00: result [i*ELEN +: ELEN] = a_lane + b_lane; // Addition
-                2'b01: result [i*ELEN +: ELEN] = a_lane - b_lane; // Subtraction
-                2'b10: result [i*ELEN +: ELEN] = full_product[ELEN-1:0]; // Vector Multiply Low
-                2'b11: result [i*ELEN +: ELEN] = full_product[2*ELEN-1:ELEN];//Vector Multiply High
+                2'b00: result [i*ELEN +: ELEN] = a_lane_reg + b_lane_reg; // Addition
+                2'b01: result [i*ELEN +: ELEN] = a_lane_reg - b_lane_reg; // Subtraction
+                2'b10: result [i*ELEN +: ELEN] = full_product_reg[ELEN-1:0]; // Vector Multiply Low
+                2'b11: result [i*ELEN +: ELEN] = full_product_reg[2*ELEN-1:ELEN];//Vector Multiply High
                 default: result[i*ELEN +: ELEN] = '0; // Default case
             endcase
+        end
+
+        always_ff @(posedge clk) begin
+            if (rst) begin
+                full_product_reg <= '0;
+                a_lane_reg <= '0;
+                b_lane_reg <= '0;
+            end else begin
+                full_product_reg <= full_product;
+                a_lane_reg <= a_lane;
+                b_lane_reg <= b_lane;
+            end
         end
     end
 endgenerate
 
-always_ff @(posedge clk or posedge rst) begin
+always_ff @(posedge clk) begin
     if (rst) begin
-        alu_op_reg <= '0; // Reset ALU operation register on reset
-        input_reg_a <= '0; // Reset input register on reset
-        input_reg_b <= '0; // Reset input register on reset
+        alu_op_reg <= '0;
     end else begin
-        alu_op_reg <= alu_op; // Store ALU operation in register on clock edge
-        input_reg_a <= operand_a; // Store operand_a in input register on clock edge
-        input_reg_b <= operand_b; // Store operand_b in input register on clock edge
+        alu_op_reg <= alu_op;
     end
 end
 
